@@ -1,6 +1,6 @@
 NAOQI_PATH="/home/newubu/Robotics/nao/vnao/plugin-v2"
 export PYTHONPATH=${NAOQI_PATH}/external-software/pynaoqi-python2.7-2.1.4.13-linux64:${PYTHONPATH}
-#export LD_LIBRARY_PATH=${PLUGIN_V2_PATH}/external-software/naoqi-sdk-2.1.4.13-linux64/lib:${LD_LIBRARY_PATH}
+#export LD_LIBRARY_PATH=${NAOQI_PATH}/external-software/naoqi-sdk-2.1.4.13-linux64/lib:${LD_LIBRARY_PATH}
 export LD_LIBRARY_PATH=${NAOQI_PATH}/external-software/naolibs:${LD_LIBRARY_PATH}
 # to check if it is OK , you may execute 
 printenv | grep PYTHONPATH

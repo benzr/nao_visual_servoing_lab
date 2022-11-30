@@ -1,9 +1,10 @@
-import nao_visual_servoing_lab.nao_driver
+import sys
+sys.path.append("../nao_visual_servoing_lab")
+import nao_driver
 #import nao_improc # python module for image processing
 #import nao_ctrl # python module for robot control algorithms
 #import nao_yolo # python module for tiny YOLO neural network
 import time
-import sys
 
 # set default IP nd port on simulated robot
 robot_ip = "localhost"

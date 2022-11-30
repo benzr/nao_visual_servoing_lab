@@ -38,7 +38,7 @@ cd external-software/V-REP_PRO_EDU_V3_6_2_Ubuntu18_04
 gedit vrep.sh 
 
 ```
-modify the line **MyVrepNaoPath=/home/newubu/Robotics/nao/vnao/plugin-v2** with the coorect path. In our example :
+modify the line **MyVrepNaoPath=/home/newubu/Robotics/nao/vnao/plugin-v2** with the correct path. In our example :
 **MyVrepNaoPath=home/someuser/ue52_nao_lab/UE52-VS-IK**. The simulator is started with :
 ```
 ./vrep.sh
@@ -57,19 +57,36 @@ highResDisplay = 1 // -1=automatic, 0=disabled, 1=enabled.
 
 The robot will be controlled in Python2.7. It is recommended to use a Python virtual environment for this (to do).
 Create a folder for your Python project (you can use PyCharm, Spyder, ...).
-Here we will do it manually. 
+Here we will do it manually. We open a new terminal.
 ```
 cd
 cd ue52_nao_lab
 mkdir py
 cd py
 git clone https://gitlab.ensta-bretagne.fr/zerrbe/nao_visual_servoing_lab.git
-cd ..
 mkdir lab
 cd lab
 cp ../nao_visual_servoing_lab/nao_simple_test.py .
+cp ../nao_visual_servoing_lab/setup_pynaoqi.bash .
 ```
 
+In **setup_pynaoqi.bash** set the correct value in NAOQI_PATH, the path to the UE52-VS-IK folder.
+In our example, replace :
+```
+NAOQI_PATH="/home/newubu/Robotics/nao/vnao/plugin-v2"
+```
+with :
+```
+NAOQI_PATH="home/someuser/ue52_nao_lab/UE52-VS-IK"
+```
+Each time you use a new terminal, first time you will have to execute **setup_pynaoqi.bash** :
+```
+source setup_pynaoqi.bash
+```
+Then you can test that you can control the robot and get images from the camera :
+```
+python3 nao_simple_test.py
+```
 
 ## driver 
 *nao_driver.py* is a class aimed at giving easy access to NAO humanoïd, both for virtual and real robot.
