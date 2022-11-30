@@ -11,8 +11,6 @@ To use both virtual and real NAO we need  external tools :
 - NaoQi : the NAO control API
 - VREP plugin to link VREP and NaoQi
 
-Note that Naoqi uses Python 2.7, we will use a Python virtual environment 
-
 These tools can be installed separately (to do how to install them ...) or everything can be found packed in this archive :
 
 https://www.ensta-bretagne.fr/zerr/filerepo/vsik/vs-ik-full-td-20221122-UE52-VS-IK-V-REP-V3_6_2-18_04.tgz
@@ -47,7 +45,7 @@ modify the line **MyVrepNaoPath=/home/newubu/Robotics/nao/vnao/plugin-v2** with 
 ```
 The scenes that can be loaded are in **UE52-VS-IK/vs/scenes** folder.
 
-Note : if you have 4K display, to increase the size on the font you have to change the settings in **usrset.txt** in **system** folder.
+*Note* : if you have 4K display, to increase the size on the font you have to change the settings in **usrset.txt** in **system** folder.
 This line :
 ```
 highResDisplay = -1 // -1=automatic, 0=disabled, 1=enabled.
@@ -63,7 +61,14 @@ Here we will do it manually.
 ```
 cd
 cd ue52_nao_lab
-git clone 
+mkdir py
+cd py
+git clone https://gitlab.ensta-bretagne.fr/zerrbe/nao_visual_servoing_lab.git
+cd ..
+mkdir lab
+cd lab
+cp ../nao_visual_servoing_lab/nao_simple_test.py .
+```
 
 
 ## driver 
