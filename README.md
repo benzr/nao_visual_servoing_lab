@@ -33,8 +33,8 @@ We can now start the V-REP simulation :
 cd UE52-VS-IK
 pwd 
 ```
-The pwd command shows the path to the UE52-VS-IK (for example /home/someuser/ue52_nao_lab/UE52-VS-IK).
-We have to move to the V-REP folder and change **MyVrepNaoPath** in **vrep.sh**
+The *pwd* command shows the path to the UE52-VS-IK folder (for example /home/someuser/ue52_nao_lab/UE52-VS-IK).
+We have to move to the V-REP folder and change **MyVrepNaoPath** with the result of *pwd* in **vrep.sh**
 ```
 cd external-software/V-REP_PRO_EDU_V3_6_2_Ubuntu18_04
 gedit vrep.sh 
