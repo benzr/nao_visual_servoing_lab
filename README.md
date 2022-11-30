@@ -39,7 +39,7 @@ gedit vrep.sh
 
 ```
 modify the line **MyVrepNaoPath=/home/newubu/Robotics/nao/vnao/plugin-v2** with the correct path. In our example :
-**MyVrepNaoPath=home/someuser/ue52_nao_lab/UE52-VS-IK**. The simulator is started with :
+**MyVrepNaoPath=/home/someuser/ue52_nao_lab/UE52-VS-IK**. The simulator is started with :
 ```
 ./vrep.sh
 ```
@@ -83,9 +83,18 @@ Each time you use a new terminal, first time you will have to execute **setup_py
 ```
 source setup_pynaoqi.bash
 ```
-Then you can test that you can control the robot and get images from the camera :
+Then you can test that you can control the robot and get images from the camera by executing 
 ```
 python3 nao_simple_test.py
+```
+You will have to edit **nao_simple_test.py** to change the path to the images folder **imgs** in the function 
+**nao_drv.set_virtual_camera_path()**. In our example we will change :
+```
+nao_drv.set_virtual_camera_path("/home/newubu/Robotics/nao/ue52_nao_lab/UE52-VS-IK/imgs")
+```
+with :
+```
+nao_drv.set_virtual_camera_path("/home/someuser/ue52_nao_lab/UE52-VS-IK/imgs")
 ```
 
 ## driver 
