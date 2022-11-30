@@ -1,0 +1,4 @@
+*.pyc
+*~
+.#*
+get_last_driver_version.bash
