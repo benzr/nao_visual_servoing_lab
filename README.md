@@ -85,7 +85,7 @@ source setup_pynaoqi.bash
 ```
 Then you can test that you can control the robot and get images from the camera by executing 
 ```
-python3 nao_simple_test.py
+python nao_simple_test.py
 ```
 You will have to edit **nao_simple_test.py** to change the path to the images folder **imgs** in the function 
 **nao_drv.set_virtual_camera_path()**. In our example we will change :
@@ -96,6 +96,49 @@ with :
 ```
 nao_drv.set_virtual_camera_path("/home/someuser/ue52_nao_lab/UE52-VS-IK/imgs")
 ```
+
+### Python 2.7 virtual environment
+Since Ubuntu 20.04, Python2.7 is nor more installed by default. We need to get it :
+```
+sudo apt update
+sudo apt install -y python2 libpython2.7
+sudo apt install -y curl # if not installed yet
+```
+Then we create the folder **MyEnvs** (or any other name) to store all Python virtual environments :
+```
+cd 
+mkdir MyEnvs
+cd MyEnvs
+curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py
+sudo python2 get-pip.py
+pip2 -V 
+```
+At the end the current version of **pip2** is shown, indicated that the installation process went well. 
+We use **pip** to install the **virtualenv** module :
+```
+pip install --user virtualenv
+```
+We can now create our Python2.7 virtual environment to program our NAO humanoid withe **NaoQi** API :
+```
+virtualenv -p /usr/bin/python2.7 venv-nao-27
+cd venv-nao-27/
+source bin/activate
+pip install numpy
+pip install opencv-contrib-python
+pip install Pillow
+deactivate
+```
+We can now use **venv-nao-27** virtual environment any where on the computer. If for example, we work in **/path/to/work/dir**, we can start the environment with :
+```
+cd /path/to/work/dir
+source bin/activate 
+```
+We know that we are in the **venv-nao-27** virtual environment by checking the prompt in the terminal. It should start with **(venv-nao-27)**.
+To terminate the use of **venv-nao-27** virtual environment, we have to type.
+```
+deactivate
+```
+**(venv-nao-27)** should have disappeared at the beginning of the prompt.
 
 ## driver 
 *nao_driver.py* is a class aimed at giving easy access to NAO humanoïd, both for virtual and real robot.
