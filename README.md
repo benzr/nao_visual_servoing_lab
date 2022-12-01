@@ -15,7 +15,7 @@ These tools can be installed separately (to do how to install them ...) or every
 
 https://www.ensta-bretagne.fr/zerr/filerepo/vsik/vs-ik-full-td-20221122-UE52-VS-IK-V-REP-V3_6_2-18_04.tgz
 
-### install all tools from the packed archive
+### Install all tools from the packed archive
 We consider we are working in a folder called **ue52_nao_lab**, you can change it if you want to work in another folder.
 ```
 cd
