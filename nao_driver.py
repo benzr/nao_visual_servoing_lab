@@ -254,6 +254,9 @@ class NaoDriver:
             img_ok,cv_img,image_width,image_height = self.__get_real_image ()
         return img_ok,cv_img,image_width,image_height
 
+    def save_image (self, file_name):
+        cv2.imwrite (file_name, self.image)
+
     def show_image (self,key=1):
         """ show the last acquired image in a window
         Input : 
