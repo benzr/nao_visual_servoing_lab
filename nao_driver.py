@@ -112,11 +112,14 @@ class NaoDriver:
            exit(1)
         self.posture_proxy
 
-    def set_nao_at_rest(self):
-        """ Set NAO in a safe (rest) position : no current in servos, crouch posture """
+    def set_nao_at_rest(self,stand_init=False):
+        """ Set NAO in a safe (rest) position : no current in servos, crouch posture
+ set stand_init to True if NAO crashes on the floor at the start """
         stiffnesses  = 1.0
         self.motion_proxy.setStiffnesses(["Body"], stiffnesses)
         #self.motion_proxy.wakeUp()
+        if stand_init:
+            self.posture_proxy.goToPosture("StandInit", 0.5)
         self.posture_proxy.goToPosture("Crouch", 0.5)
         # relax all servos by removing current (prevent over heating)
         stiffnesses  = 0.0
